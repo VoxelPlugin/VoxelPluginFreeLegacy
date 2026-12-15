@@ -225,7 +225,9 @@ void SVoxelGraphNode::UpdateStandardNode()
 	PopulateMetaTag(&TagMeta);
 	
 	TSharedPtr<SVerticalBox> InnerVerticalBox;
+#if VOXEL_ENGINE_VERSION < 508
 	this->ContentScale.Bind( this, &SGraphNode::GetContentScale );
+#endif
 
 
 	InnerVerticalBox = SNew(SVerticalBox)
@@ -452,7 +454,9 @@ void SVoxelGraphNode::UpdateCompactNode()
 	//            |       |      | T (>) |
 	//            |_______|______|_______|
 	//
+#if VOXEL_ENGINE_VERSION < 508
 	this->ContentScale.Bind(this, &SGraphNode::GetContentScale);
+#endif
 	this->GetOrAddSlot(ENodeZone::Center)
 		.HAlign(HAlign_Center)
 		.VAlign(VAlign_Center)

@@ -144,15 +144,15 @@ void FVoxelSaveBuilder::Save(FVoxelUncompressedWorldSaveImpl& OutSave, TArray<FV
 		OutSave.Chunks.Add(NewChunk);
 	}
 
-	ensure(OutSave.Chunks.GetSlack() == 0);
+	ensure(HasNoWastedSlack(OutSave.Chunks));
 	
-	ensure(OutSave.ValueBuffers.GetSlack() == 0);
-	ensure(OutSave.MaterialBuffers.GetSlack() == 0);
+	ensure(HasNoWastedSlack(OutSave.ValueBuffers));
+	ensure(HasNoWastedSlack(OutSave.MaterialBuffers));
 
-	ensure(OutSave.SingleValues.GetSlack() == 0);
-	ensure(OutSave.SingleMaterials.GetSlack() == 0);
+	ensure(HasNoWastedSlack(OutSave.SingleValues));
+	ensure(HasNoWastedSlack(OutSave.SingleMaterials));
 
-	ensure(OutSave.MaterialsIndices.GetSlack() == 0);
+	ensure(HasNoWastedSlack(OutSave.MaterialsIndices));
 
 	ChunksToSave.Empty();
 	

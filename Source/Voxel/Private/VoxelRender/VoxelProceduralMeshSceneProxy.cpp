@@ -83,6 +83,9 @@ FVoxelProcMeshBuffersRenderData::FVoxelProcMeshBuffersRenderData(
 	{
 		FRayTracingGeometryInitializer Initializer;
 		Initializer.IndexBuffer = IndexBuffer.IndexBufferRHI;
+#if VOXEL_ENGINE_VERSION >= 508
+		Initializer.IndexBufferStride = IndexBuffer.Is32Bit() ? sizeof(uint32) : sizeof(uint16);
+#endif
 		Initializer.TotalPrimitiveCount = IndexBuffer.GetNumIndices() / 3;
 		Initializer.GeometryType = RTGT_Triangles;
 		Initializer.bFastBuild = true;
@@ -554,7 +557,7 @@ void FVoxelProceduralMeshSceneProxy::GetDynamicRayTracingInstances(FRayTracingMa
 			if (RenderData.RayTracingGeometry.RayTracingGeometryRHI.IsValid())
 #endif
 			{
-				check(RenderData.RayTracingGeometry.Initializer.IndexBuffer.IsValid());
+				check(RenderData.RayTracingGeometry.UE_508_SWITCH(Initializer, GetInitializer()).IndexBuffer.IsValid());
 
 				FRayTracingInstance RayTracingInstance;
 				RayTracingInstance.Geometry = &RenderData.RayTracingGeometry;

@@ -236,7 +236,7 @@ bool FVoxelUncompressedWorldSaveImpl::Serialize(FArchive& Ar)
 						NewChunk.bSingleMaterial_Unused = OldChunk.MaterialsIndex & SingleValueIndexFlag;
 					}
 				}
-				ensure(NewChunks.GetSlack() == 0);
+				ensure(HasNoWastedSlack(NewChunks));
 			}
 
 			// Fixup material indices, as they are now referencing the MaterialsIndices array and not MaterialBuffers/SingleMaterials
@@ -301,10 +301,10 @@ bool FVoxelUncompressedWorldSaveImpl::Serialize(FArchive& Ar)
 					Chunks.Add(NewChunk);
 				}
 
-				ensure(MaterialsIndices.GetSlack() == 0);
-				ensure(MaterialBuffers.GetSlack() == 0);
-				ensure(SingleMaterials.GetSlack() == 0);
-				ensure(Chunks.GetSlack() == 0);
+				ensure(HasNoWastedSlack(MaterialsIndices));
+				ensure(HasNoWastedSlack(MaterialBuffers));
+				ensure(HasNoWastedSlack(SingleMaterials));
+				ensure(HasNoWastedSlack(Chunks));
 			}
 		}
 

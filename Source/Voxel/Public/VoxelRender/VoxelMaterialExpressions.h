@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "VoxelDefinitions.h"
 #include "Materials/MaterialExpressionLandscapeLayerBlend.h"
 #include "Materials/MaterialExpressionLandscapeLayerSample.h"
 #include "Materials/MaterialExpressionLandscapeLayerSwitch.h"
@@ -14,7 +15,8 @@
 #define FORWARD_CLASS() \
 	public: \
 		virtual void GetCaption(TArray<FString>& OutCaptions) const override; \
-		virtual int32 Compile(FMaterialCompiler* Compiler, int32 OutputIndex) override;
+		virtual int32 Compile(FMaterialCompiler* Compiler, int32 OutputIndex) override; \
+		UE_509_ONLY(virtual void Build(MIR::FEmitter& Emitter) override;)
 #else
 #define FORWARD_CLASS()
 #endif

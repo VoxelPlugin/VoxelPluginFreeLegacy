@@ -340,7 +340,13 @@ public:
 	{ \
 		FVoxelMaterialCompiler VoxelCompiler(Compiler); \
 		return Super::Compile(&VoxelCompiler, OutputIndex); \
-	}
+	} \
+	\
+	/* The new material translator (r.Material.Translator.EnableNew) would build regular landscape weights: error out instead */ \
+	UE_509_ONLY(void Name::Build(MIR::FEmitter& Emitter) \
+	{ \
+		UMaterialExpression::Build(Emitter); \
+	})
 
 FORWARD_CLASS(UMaterialExpressionVoxelLandscapeLayerBlend)
 FORWARD_CLASS(UMaterialExpressionVoxelLandscapeLayerSwitch)
